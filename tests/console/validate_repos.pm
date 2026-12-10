@@ -32,6 +32,7 @@ sub run {
     my $unexpected_aliases = '';
     my @skip_aliases = (
         qr/Increment_repo/,
+	qr/error: Key/,  # A package or repository signed with an older signing key
         qr/^SLES$/,    # This is on SLE 16 Full install of QE Security
         qr/^http-openqa.suse.de/,    # QU Full installation on s390x repository (Random alias skip)
     );
