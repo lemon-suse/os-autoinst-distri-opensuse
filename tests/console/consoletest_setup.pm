@@ -34,6 +34,14 @@ sub run {
 
     systemctl('start sshd');
 
+    assert_script_run('curl -v -o  /tmp/gvfs-1.52.2-150600.8.1.x86_64.rpm ' . data_url('yam/agama/gvfs-1.52.2-150600.8.1.x86_64.rpm'), 180);
+    assert_script_run('curl -v -o  /tmp/gvfs-backends-1.52.2-150600.8.1.x86_64.rpm ' . data_url('yam/agama/gvfs-backends-1.52.2-150600.8.1.x86_64.rpm'), 180);
+    assert_script_run('curl -v -o  /tmp/gvfs-devel-1.52.2-150600.8.1.noarch.rpm ' . data_url('yam/agama/gvfs-devel-1.52.2-150600.8.1.noarch.rpm'), 180);
+    assert_script_run('rpm -Uvh /tmp/gvfs-1.52.2-150600.8.1.x86_64.rpm');
+    assert_script_run('rpm -Uvh /tmp/gvfs-backends-1.52.2-150600.8.1.x86_64.rpm');
+    assert_script_run('rpm -Uvh /tmp/gvfs-devel-1.52.2-150600.8.1.noarch.rpm');
+    assert_script_run('systemctl --user -M bernhard@ restart gvfs-udisks2-volume-monitor');
+
     # generate ssh key and use same key for root and bernhard
     if (script_run('! test -e ~/.ssh/id_rsa') == 0) {
         assert_script_run('ssh-keygen -t rsa -N "" -f ~/.ssh/id_rsa');
