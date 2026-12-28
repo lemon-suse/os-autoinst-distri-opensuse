@@ -32,8 +32,13 @@ sub run {
     zypper_call("ar -f -G https://download.opensuse.org/repositories/home:/snwint:/ports/SLES_$version/?ssl_verify=no install_workaround") if (is_sle('<=16.0'));
     zypper_call("in --no-recommends -y mkmedia");
 
-    assert_script_run("mkmedia --create $test_iso /tmp/iso_workspace");
+    assert_script_run("mkmedia --create $test_iso --volume 'Install-SUSE-SLE-16.2-x86_64' --volume1 'Install-SUSE-SLE-16.2-x86_64' --gpt /tmp/iso_workspace");
 
+    script_run("blkid /dev/sr0 $test_iso");
+    script_run("ls -lh $test_iso");
+    script_run("mkmedia --help | grep -iE 'label|vol|id|hybrid|gpt|mbr|variant|style|zstd'");
+    script_run('lsblk -o NAME,TYPE,FSTYPE,LABEL,UUID /dev/sr0');
+    script_run('file /inject_profile_iso_16.2_x86_64.iso');
     script_run('sync');
     upload_asset($test_iso, 1);
     set_var('ISO', $test_iso);
