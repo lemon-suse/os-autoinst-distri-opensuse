@@ -32,6 +32,8 @@ sub run {
     zypper_call("ar -f -G https://download.opensuse.org/repositories/home:/snwint:/ports/SLES_$version/?ssl_verify=no install_workaround") if (is_sle('<=16.0'));
     zypper_call("in --no-recommends -y mkmedia");
 
+    script_run('df -hT / /tmp /var/tmp');
+    script_run('du -sh /tmp/iso_workspace');
     assert_script_run("mkmedia --create $test_iso /tmp/iso_workspace");
 
     script_run('sync');
